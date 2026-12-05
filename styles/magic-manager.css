@@ -685,6 +685,8 @@ html[data-mm-theme="dark"] .mm-dialog {
 .mm-batch-delete-btn:focus-visible,
 .mm-chat-export-btn:focus-visible,
 .mm-note-copy-btn:focus-visible,
+.mm-studio-pdf-btn:focus-visible,
+.mm-viewer-action-btn:focus-visible,
 .mm-code-copy-btn:focus-visible,
 .mm-floating-quote-pill:focus-visible,
 .mm-merge-format-btn:focus-visible,
@@ -2525,47 +2527,135 @@ html[data-mm-theme="dark"] .mm-notebook-count.warning {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   Bouton Copier sans sources (Sprint 4 — note-copy.js)
+   Boutons d'action de lecture unifiés (Copier sans sources & Export PDF)
    ═══════════════════════════════════════════════════════════════════════ */
-.mm-note-copy-btn {
+.mm-viewer-action-btn,
+.mm-note-copy-btn,
+.mm-studio-pdf-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border: none;
   border-radius: 50%;
   background: transparent;
-  color: inherit;
-  opacity: 0.8;
+  color: var(--mat-sys-on-surface-variant, var(--mm-on-surface-variant, #444746));
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
   padding: 0;
-  margin-right: 2px;
+  margin: 0 2px;
+  line-height: 0;
+  vertical-align: middle;
   align-self: center;
   flex-shrink: 0;
 }
 
-.mm-note-copy-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--mm-primary, #a8c7fa);
-  opacity: 1;
-  transform: scale(1.05);
+.mm-viewer-action-btn svg,
+.mm-note-copy-btn svg,
+.mm-studio-pdf-btn svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  pointer-events: none;
+  flex-shrink: 0;
 }
 
-.mm-note-copy-btn:active {
-  transform: scale(0.95);
+/* Mode clair : contraste et halo fidèles à Material Design 3 */
+html[data-mm-theme="light"] .mm-viewer-action-btn,
+html[data-mm-theme="light"] .mm-note-copy-btn,
+html[data-mm-theme="light"] .mm-studio-pdf-btn {
+  color: var(--mat-sys-on-surface-variant, #444746);
 }
 
+.mm-viewer-action-btn:hover,
+.mm-note-copy-btn:hover,
+.mm-studio-pdf-btn:hover {
+  background-color: rgba(68, 71, 70, 0.08);
+  color: #1f1f1f;
+  transform: scale(1.04);
+}
+
+.mm-viewer-action-btn:active,
+.mm-note-copy-btn:active,
+.mm-studio-pdf-btn:active {
+  background-color: rgba(68, 71, 70, 0.14);
+  transform: scale(0.96);
+}
+
+/* Mode sombre explicite + fallback OS */
+html[data-mm-theme="dark"] .mm-viewer-action-btn,
+html[data-mm-theme="dark"] .mm-note-copy-btn,
+html[data-mm-theme="dark"] .mm-studio-pdf-btn {
+  color: var(--mat-sys-on-surface-variant, #c4c7c5);
+}
+
+html[data-mm-theme="dark"] .mm-viewer-action-btn:hover,
+html[data-mm-theme="dark"] .mm-note-copy-btn:hover,
+html[data-mm-theme="dark"] .mm-studio-pdf-btn:hover {
+  background-color: rgba(227, 227, 227, 0.08);
+  color: #e3e3e3;
+}
+
+html[data-mm-theme="dark"] .mm-viewer-action-btn:active,
+html[data-mm-theme="dark"] .mm-note-copy-btn:active,
+html[data-mm-theme="dark"] .mm-studio-pdf-btn:active {
+  background-color: rgba(227, 227, 227, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-mm-theme="light"]) .mm-viewer-action-btn,
+  html:not([data-mm-theme="light"]) .mm-note-copy-btn,
+  html:not([data-mm-theme="light"]) .mm-studio-pdf-btn {
+    color: var(--mat-sys-on-surface-variant, #c4c7c5);
+  }
+
+  html:not([data-mm-theme="light"]) .mm-viewer-action-btn:hover,
+  html:not([data-mm-theme="light"]) .mm-note-copy-btn:hover,
+  html:not([data-mm-theme="light"]) .mm-studio-pdf-btn:hover {
+    background-color: rgba(227, 227, 227, 0.08);
+    color: #e3e3e3;
+  }
+
+  html:not([data-mm-theme="light"]) .mm-viewer-action-btn:active,
+  html:not([data-mm-theme="light"]) .mm-note-copy-btn:active,
+  html:not([data-mm-theme="light"]) .mm-studio-pdf-btn:active {
+    background-color: rgba(227, 227, 227, 0.14);
+  }
+}
+
+/* Feedback de copie réussie */
 .mm-note-copy-btn.mm-copy-success {
+  color: #0d652d !important;
+  background: rgba(13, 101, 45, 0.12) !important;
+  animation: mmPulseSuccess 0.4s ease-out;
+}
+
+html[data-mm-theme="dark"] .mm-note-copy-btn.mm-copy-success {
   color: #4ade80 !important;
   background: rgba(74, 222, 128, 0.15) !important;
-  animation: mmPulseSuccess 0.4s ease-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-mm-theme="light"]) .mm-note-copy-btn.mm-copy-success {
+    color: #4ade80 !important;
+    background: rgba(74, 222, 128, 0.15) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-viewer-action-btn,
+  .mm-note-copy-btn,
+  .mm-studio-pdf-btn {
+    transition: none;
+    transform: none;
+  }
 }
 
 @keyframes mmPulseSuccess {
   0% { transform: scale(1); }
-  50% { transform: scale(1.2); }
+  50% { transform: scale(1.15); }
   100% { transform: scale(1); }
 }
 
@@ -2655,6 +2745,266 @@ html[data-mm-theme="dark"] .mm-floating-quote-pill:hover {
   html:not([data-mm-theme="light"]) .mm-floating-quote-pill:hover {
     background-color: #333538;
     color: #a8c7fa;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Modale PDF Studio — Micro-note d'aide & Impression Isolée (#mm-print-root)
+   ═══════════════════════════════════════════════════════════════════════ */
+.mm-dialog-hint {
+  font-family: var(--mm-font-family);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--mm-on-surface-variant);
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--mm-radius-md);
+  padding: 8px 12px;
+  margin: 0 0 var(--mm-spacing-md) 0;
+}
+
+html[data-mm-theme="dark"] .mm-dialog-hint {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-mm-theme="light"]) .mm-dialog-hint {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Conteneur éphémère masqué à l'écran pour éviter tout flash visuel */
+#mm-print-root {
+  display: none !important;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
+  }
+
+  /* Casser le shell SPA flexbox / overflow:hidden pour garantir la pagination multi-pages */
+  html.mm-print-active,
+  body.mm-print-active {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #1f1f1f !important;
+  }
+
+  body.mm-print-active > :not(#mm-print-root) {
+    display: none !important;
+  }
+
+  #mm-print-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #1f1f1f !important;
+    font-family: 'Google Sans', 'Roboto', system-ui, -apple-system, sans-serif !important;
+    font-size: 10.5pt !important;
+    line-height: 1.55 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Déverrouiller les conteneurs de document sans casser les maths KaTeX ni les tableaux */
+  #mm-print-root labs-tailwind-doc-viewer,
+  #mm-print-root .note-editor-content,
+  #mm-print-root .note-editor--readonly,
+  #mm-print-root .ProseMirror,
+  #mm-print-root .report-content,
+  #mm-print-root .markdown-content,
+  #mm-print-root .artifact-content,
+  #mm-print-root element-list-renderer {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    background: transparent !important;
+    color: #1f1f1f !important;
+  }
+
+  #mm-print-root .mm-print-doc-title {
+    font-size: 18pt !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    color: #111111 !important;
+    margin: 0 0 12pt 0 !important;
+    padding-bottom: 6pt !important;
+    border-bottom: 1pt solid #dadce0 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  #mm-print-root h1,
+  #mm-print-root h2,
+  #mm-print-root h3,
+  #mm-print-root h4,
+  #mm-print-root .paragraph.heading1,
+  #mm-print-root .paragraph.heading2,
+  #mm-print-root .paragraph.heading3,
+  #mm-print-root .paragraph.heading4 {
+    color: #111111 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+    margin-top: 12pt !important;
+    margin-bottom: 5pt !important;
+  }
+
+  #mm-print-root h1,
+  #mm-print-root .paragraph.heading1 {
+    font-size: 16pt !important;
+    font-weight: 700 !important;
+  }
+
+  #mm-print-root h2,
+  #mm-print-root .paragraph.heading2 {
+    font-size: 13.5pt !important;
+    font-weight: 600 !important;
+  }
+
+  #mm-print-root h3,
+  #mm-print-root .paragraph.heading3 {
+    font-size: 11.5pt !important;
+    font-weight: 600 !important;
+  }
+
+  #mm-print-root h4,
+  #mm-print-root .paragraph.heading4 {
+    font-size: 10.5pt !important;
+    font-weight: 600 !important;
+  }
+
+  #mm-print-root p,
+  #mm-print-root li,
+  #mm-print-root .paragraph {
+    color: #1f1f1f !important;
+    orphans: 3;
+    widows: 3;
+  }
+
+  #mm-print-root ul,
+  #mm-print-root ol {
+    padding-left: 1.5em !important;
+    margin: 0.4em 0 0.8em !important;
+  }
+
+  #mm-print-root a {
+    color: #1a56db !important;
+    text-decoration: underline;
+  }
+
+  /* Tableaux multi-pages lisibles sur fond blanc */
+  #mm-print-root table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 0.8em 0 !important;
+    font-size: 9.5pt !important;
+  }
+
+  #mm-print-root thead {
+    display: table-header-group;
+  }
+
+  #mm-print-root tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #mm-print-root th,
+  #mm-print-root td {
+    border: 1px solid #d0d7de !important;
+    padding: 6px 8px !important;
+    text-align: left;
+    vertical-align: top;
+    color: #1f1f1f !important;
+    background: transparent !important;
+  }
+
+  #mm-print-root th {
+    background: #f3f4f6 !important;
+    font-weight: 600 !important;
+  }
+
+  /* Blocs de code, citations et images */
+  #mm-print-root pre,
+  #mm-print-root .mm-code-block {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    background: #f6f8fa !important;
+    border: 1px solid #d0d7de !important;
+    border-radius: 6px !important;
+    padding: 8px 10px !important;
+    font-size: 9pt !important;
+    color: #1f1f1f !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #mm-print-root pre * {
+    color: inherit !important;
+  }
+
+  #mm-print-root code {
+    color: #1f1f1f !important;
+  }
+
+  #mm-print-root blockquote {
+    border-left: 3px solid #5f6368 !important;
+    padding-left: 12px !important;
+    margin: 0.6em 0 !important;
+    color: #3c4043 !important;
+    font-style: italic;
+  }
+
+  #mm-print-root img {
+    max-width: 100% !important;
+    height: auto !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Correctifs dédiés KaTeX / LaTeX sous Firefox Print */
+  #mm-print-root .katex .katex-mathml {
+    display: none !important;
+  }
+
+  #mm-print-root .katex,
+  #mm-print-root .katex * {
+    color: #1f1f1f !important;
+  }
+
+  #mm-print-root .katex-display {
+    display: block !important;
+    text-align: center !important;
+    margin: 0.75em 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #mm-print-root .katex .mfrac .frac-line,
+  #mm-print-root .katex .overline .overline-line,
+  #mm-print-root .katex .underline .underline-line,
+  #mm-print-root .katex .hline {
+    min-height: 1px !important;
+    border-color: currentColor !important;
   }
 }
 

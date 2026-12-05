@@ -572,5 +572,49 @@
   "settingsFeatureChatQuote": {
     "message": "💬 Cita rápida de respuestas en el chat",
     "description": "Toggle de la función cita rápida de respuestas en ajustes"
+  },
+  "studioPdfButton": {
+    "message": "Imprimir / Exportar a PDF",
+    "description": "Etiqueta accesible del botón de exportación PDF para notas e informes"
+  },
+  "studioPdfTooltip": {
+    "message": "Abrir una vista previa limpia (LaTeX conservado) para guardar en PDF o imprimir",
+    "description": "Información sobre herramientas del botón de exportación PDF del Studio"
+  },
+  "studioPdfDialogTitle": {
+    "message": "Imprimir o exportar a PDF (LaTeX)",
+    "description": "Título del diálogo de exportación PDF del Studio"
+  },
+  "studioPdfWithoutCitations": {
+    "message": "Sin citas (recomendado)",
+    "description": "Opción para omitir las referencias a fuentes [1] en el PDF"
+  },
+  "studioPdfWithoutCitationsDesc": {
+    "message": "Elimina las referencias [1] y los elementos de interfaz para obtener una ficha limpia.",
+    "description": "Descripción de la opción sin citas en el PDF"
+  },
+  "studioPdfWithCitations": {
+    "message": "Con citas [1]",
+    "description": "Opción para conservar las referencias numeradas en el PDF"
+  },
+  "studioPdfWithCitationsDesc": {
+    "message": "Conserva las referencias numeradas a las fuentes en el texto.",
+    "description": "Descripción de la opción con citas en el PDF"
+  },
+  "studioPdfPrintHint": {
+    "message": "Se abrirá la vista previa multipágina: revisa el diseño y elige «Guardar como PDF» o tu impresora.",
+    "description": "Indicador para guardar el PDF desde la vista previa del navegador"
+  },
+  "studioPdfConfirmButton": {
+    "message": "Abrir vista previa",
+    "description": "Botón principal del diálogo de exportación PDF del Studio"
+  },
+  "studioPdfEmptyError": {
+    "message": "No se encontró contenido exportable en esta nota o informe.",
+    "description": "Alerta cuando la nota o el informe están vacíos"
+  },
+  "settingsFeatureStudioPdf": {
+    "message": "🖨️ Vista previa PDF / Impresión (Notas e informes LaTeX)",
+    "description": "Toggle para la exportación PDF limpia de notas e informes"
   }
 }

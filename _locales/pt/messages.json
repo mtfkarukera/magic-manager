@@ -572,5 +572,49 @@
   "settingsFeatureChatQuote": {
     "message": "💬 Citação rápida de respostas no chat",
     "description": "Alternador para recurso de citação rápida no chat nas configurações"
+  },
+  "studioPdfButton": {
+    "message": "Imprimir / Exportar para PDF",
+    "description": "Rótulo acessível do botão de exportação PDF de notas e relatórios"
+  },
+  "studioPdfTooltip": {
+    "message": "Abrir visualização limpa (LaTeX preservado) para salvar como PDF ou imprimir",
+    "description": "Dica do botão de exportação PDF do Studio"
+  },
+  "studioPdfDialogTitle": {
+    "message": "Imprimir ou exportar para PDF (LaTeX)",
+    "description": "Título da janela de opções de exportação PDF do Studio"
+  },
+  "studioPdfWithoutCitations": {
+    "message": "Sem citações (recomendado)",
+    "description": "Opção para remover referências de fontes [1] no PDF"
+  },
+  "studioPdfWithoutCitationsDesc": {
+    "message": "Remove referências [1] e elementos da interface para gerar um documento limpo.",
+    "description": "Descrição da opção sem citações no PDF"
+  },
+  "studioPdfWithCitations": {
+    "message": "Com citações [1]",
+    "description": "Opção para manter referências numeradas no PDF"
+  },
+  "studioPdfWithCitationsDesc": {
+    "message": "Mantém as referências numeradas às fontes no texto.",
+    "description": "Descrição da opção com citações no PDF"
+  },
+  "studioPdfPrintHint": {
+    "message": "A visualização multipáginas será aberta: confira o layout e escolha \"Salvar como PDF\" ou sua impressora.",
+    "description": "Dica informativa para salvar como PDF na visualização de impressão"
+  },
+  "studioPdfConfirmButton": {
+    "message": "Abrir visualização",
+    "description": "Botão de confirmação do diálogo de exportação PDF do Studio"
+  },
+  "studioPdfEmptyError": {
+    "message": "Nenhum conteúdo exportável foi encontrado nesta nota ou relatório.",
+    "description": "Mensagem de alerta quando a nota ou relatório está vazio"
+  },
+  "settingsFeatureStudioPdf": {
+    "message": "🖨️ Visualização PDF / Impressão (Notas e relatórios LaTeX)",
+    "description": "Alternador para exportação PDF limpa de notas e relatórios"
   }
 }

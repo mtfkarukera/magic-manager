@@ -572,5 +572,49 @@
   "settingsFeatureChatQuote": {
     "message": "💬 Quick quote responses in chat",
     "description": "Toggle for quick quote responses in chat feature in settings"
+  },
+  "studioPdfButton": {
+    "message": "Print / Export as PDF",
+    "description": "Accessible label for the Studio note/report PDF export button"
+  },
+  "studioPdfTooltip": {
+    "message": "Open a clean multi-page preview (LaTeX preserved) to save as PDF or print",
+    "description": "Tooltip for the Studio PDF export button"
+  },
+  "studioPdfDialogTitle": {
+    "message": "Print or export as PDF (LaTeX)",
+    "description": "Title of the Studio PDF export options dialog"
+  },
+  "studioPdfWithoutCitations": {
+    "message": "Without citations (recommended)",
+    "description": "Radio option to exclude source citation markers [1] in PDF"
+  },
+  "studioPdfWithoutCitationsDesc": {
+    "message": "Removes source references [1] and UI clutter for clean handouts or worksheets.",
+    "description": "Description for excluding source citations in Studio PDF export"
+  },
+  "studioPdfWithCitations": {
+    "message": "With citations [1]",
+    "description": "Radio option to keep numbered source citation markers in PDF"
+  },
+  "studioPdfWithCitationsDesc": {
+    "message": "Keeps numbered source references in the document body.",
+    "description": "Description for keeping source citations in Studio PDF export"
+  },
+  "studioPdfPrintHint": {
+    "message": "The multi-page preview will open: review the layout, then choose \"Save as PDF\" or your printer.",
+    "description": "Helpful hint explaining how to save the PDF from the browser print preview"
+  },
+  "studioPdfConfirmButton": {
+    "message": "Open preview",
+    "description": "Primary confirm button in the Studio PDF export dialog"
+  },
+  "studioPdfEmptyError": {
+    "message": "No printable content found in this note or report.",
+    "description": "Alert message when the note or report body is empty"
+  },
+  "settingsFeatureStudioPdf": {
+    "message": "🖨️ PDF / Print preview (Notes & Reports LaTeX)",
+    "description": "Toggle for clean PDF export of Studio notes and reports"
   }
 }

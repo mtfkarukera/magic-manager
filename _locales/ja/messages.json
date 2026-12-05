@@ -572,5 +572,49 @@
   "settingsFeatureChatQuote": {
     "message": "💬 チャット回答のクイック引用",
     "description": "設定内のチャット回答クイック引用機能の切り替え"
+  },
+  "studioPdfButton": {
+    "message": "印刷 / PDFとしてエクスポート",
+    "description": "Studioのメモ・レポート用PDFエクスポートボタンのラベル"
+  },
+  "studioPdfTooltip": {
+    "message": "きれいな複数ページプレビューを開く（LaTeX保持・PDF保存や印刷に対応）",
+    "description": "Studio PDFエクスポートボタンのツールチップ"
+  },
+  "studioPdfDialogTitle": {
+    "message": "印刷またはPDFエクスポート（LaTeX対応）",
+    "description": "Studio PDFエクスポートダイアログのタイトル"
+  },
+  "studioPdfWithoutCitations": {
+    "message": "引用なし（推奨）",
+    "description": "PDFからソース参照[1]を除外するラジオオプション"
+  },
+  "studioPdfWithoutCitationsDesc": {
+    "message": "ソース参照[1]やUI要素を取り除き、印刷向けのきれいな資料を作成します。",
+    "description": "引用なしオプションの説明"
+  },
+  "studioPdfWithCitations": {
+    "message": "引用あり [1]",
+    "description": "PDFに番号付きソース参照を保持するラジオオプション"
+  },
+  "studioPdfWithCitationsDesc": {
+    "message": "本文中の番号付きソース参照を保持します。",
+    "description": "引用ありオプションの説明"
+  },
+  "studioPdfPrintHint": {
+    "message": "複数ページのプレビューが開きます。レイアウトを確認して「PDFに保存」またはプリンターを選択してください。",
+    "description": "ブラウザの印刷プレビューからPDF保存する案内"
+  },
+  "studioPdfConfirmButton": {
+    "message": "プレビューを開く",
+    "description": "Studio PDFダイアログの確定ボタン"
+  },
+  "studioPdfEmptyError": {
+    "message": "このメモまたはレポートに出力可能なコンテンツが見つかりませんでした。",
+    "description": "メモまたはレポートが空の場合の警告メッセージ"
+  },
+  "settingsFeatureStudioPdf": {
+    "message": "🖨️ PDFプレビュー / 印刷（メモ・レポート LaTeX対応）",
+    "description": "設定のメモ・レポートPDFエクスポート機能の切り替え"
   }
 }

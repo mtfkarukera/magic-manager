@@ -30,7 +30,8 @@
     chatExport: 'feature_chatExport',
     chatQuote: 'feature_chatQuote',
     transfer: 'feature_transfer',
-    noteCopy: 'feature_noteCopy'
+    noteCopy: 'feature_noteCopy',
+    studioPdf: 'feature_studioPdf'
   };
 
   /** Préférences par défaut (toutes actives) */
@@ -116,7 +117,8 @@
       { key: FEATURES.chatExport, init: 'initChatExport', label: 'ChatExport' },
       { key: FEATURES.chatQuote, init: 'initChatQuote', label: 'ChatQuote' },
       { key: FEATURES.transfer, init: 'initTransfer', label: 'Transfert' },
-      { key: FEATURES.noteCopy, init: 'initNoteCopy', label: 'Copie Note' }
+      { key: FEATURES.noteCopy, init: 'initNoteCopy', label: 'Copie Note' },
+      { key: FEATURES.studioPdf, init: 'initStudioPdf', label: 'Export PDF Studio' }
     ];
 
     for (const mod of modules) {
@@ -140,6 +142,7 @@
       isFeatureEnabled(FEATURES.studioSearch) ||
       isFeatureEnabled(FEATURES.transfer) ||
       isFeatureEnabled(FEATURES.noteCopy) ||
+      isFeatureEnabled(FEATURES.studioPdf) ||
       isFeatureEnabled(FEATURES.syntax) ||
       isFeatureEnabled(FEATURES.chatExport)
     ) {
@@ -171,7 +174,8 @@
       { name: 'ChatExport', fn: window.MM.cleanupChatExport },
       { name: 'ChatQuote', fn: window.MM.cleanupChatQuote },
       { name: 'Transfer', fn: window.MM.cleanupTransfer },
-      { name: 'NoteCopy', fn: window.MM.cleanupNoteCopy }
+      { name: 'NoteCopy', fn: window.MM.cleanupNoteCopy },
+      { name: 'StudioPdf', fn: window.MM.cleanupStudioPdf }
     ];
 
     modules.forEach(function (m) {
@@ -198,7 +202,9 @@
 
       var needsRefresh = false;
       Object.keys(changes).forEach(function (key) {
-        if (key.indexOf(STORAGE_PREFIX) === 0) {
+        // Ne réinitialiser les modules que pour les toggles de fonctionnalités connus (mm_feature_*),
+        // afin qu'une sous-préférence interne (ex: mm_studioPdf_keepCitations) ne démonte pas l'UI active.
+        if (Object.prototype.hasOwnProperty.call(DEFAULT_PREFS, key)) {
           preferences[key] = changes[key].newValue;
           needsRefresh = true;
         }

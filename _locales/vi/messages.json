@@ -572,5 +572,49 @@
   "settingsFeatureChatQuote": {
     "message": "💬 Trích dẫn nhanh câu trả lời trong trò chuyện",
     "description": "Bật/tắt tính năng trích dẫn nhanh câu trả lời trong cài đặt"
+  },
+  "studioPdfButton": {
+    "message": "In / Xuất sang PDF",
+    "description": "Nhãn trợ năng cho nút xuất PDF ghi chú hoặc báo cáo Studio"
+  },
+  "studioPdfTooltip": {
+    "message": "Mở bản xem trước nhiều trang sạch sẽ (giữ nguyên LaTeX) để lưu PDF hoặc in",
+    "description": "Chú thích cho nút xuất PDF Studio"
+  },
+  "studioPdfDialogTitle": {
+    "message": "In hoặc xuất sang PDF (LaTeX)",
+    "description": "Tiêu đề hộp thoại xuất PDF Studio"
+  },
+  "studioPdfWithoutCitations": {
+    "message": "Không có trích dẫn (khuyên dùng)",
+    "description": "Tùy chọn loại bỏ tham chiếu nguồn [1] trong PDF"
+  },
+  "studioPdfWithoutCitationsDesc": {
+    "message": "Loại bỏ tham chiếu nguồn [1] và thành phần giao diện để có tài liệu in gọn gàng.",
+    "description": "Mô tả cho tùy chọn không có trích dẫn"
+  },
+  "studioPdfWithCitations": {
+    "message": "Kèm trích dẫn [1]",
+    "description": "Tùy chọn giữ nguyên tham chiếu nguồn đánh số trong PDF"
+  },
+  "studioPdfWithCitationsDesc": {
+    "message": "Giữ nguyên các tham chiếu nguồn được đánh số trong nội dung.",
+    "description": "Mô tả cho tùy chọn kèm trích dẫn"
+  },
+  "studioPdfPrintHint": {
+    "message": "Bản xem trước nhiều trang sẽ mở ra: kiểm tra bố cục, sau đó chọn \"Lưu dưới dạng PDF\" hoặc máy in của bạn.",
+    "description": "Gợi ý lưu tệp PDF từ hộp thoại xem trước in của trình duyệt"
+  },
+  "studioPdfConfirmButton": {
+    "message": "Mở xem trước",
+    "description": "Nút xác nhận trong hộp thoại xuất PDF Studio"
+  },
+  "studioPdfEmptyError": {
+    "message": "Không tìm thấy nội dung có thể xuất trong ghi chú hoặc báo cáo này.",
+    "description": "Thông báo khi ghi chú hoặc báo cáo trống"
+  },
+  "settingsFeatureStudioPdf": {
+    "message": "🖨️ Xem trước PDF / In (Ghi chú & Báo cáo LaTeX)",
+    "description": "Bật/tắt tính năng xuất PDF sạch cho ghi chú và báo cáo"
   }
 }

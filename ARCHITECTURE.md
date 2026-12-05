@@ -17,6 +17,7 @@ magic-manager/
 │   │   └── rpcclient.js       # Client RPC pour l'API Gemini Notebook (batchexecute)
 │   ├── shared/
 │   │   ├── utils.js           # Fonctions utilitaires génériques
+│   │   ├── icons.js           # Registre centralisé d'icônes SVG Material Symbols Outlined
 │   │   ├── html-to-md.js      # Wrapper TurndownService + règles personnalisées Google [NEW]
 │   │   └── export-utils.js    # Walker DOM, pipeline d'images et génération PDF [NEW]
 │   ├── content/
@@ -32,6 +33,8 @@ magic-manager/
 │   │   │   ├── batch-delete.js # Module de suppression par lot de sources
 │   │   │   ├── studio-delete.js # Module de suppression par lot du Studio
 │   │   │   ├── studio-search.js # Module de recherche et filtrage du Studio
+│   │   │   ├── note-copy.js   # Module de copie rapide sans sources
+│   │   │   ├── studio-pdf.js  # Module d'export PDF propre & LaTeX (Notes & Rapports)
 │   │   │   ├── transfer.js    # Module de copie inter-carnets de sources [NEW]
 │   │   │   ├── syntax.js      # Module de coloration syntaxique
 │   │   │   ├── chatexport.js  # Module d'export du chat
@@ -110,6 +113,7 @@ Chaque fonctionnalité peut être activée/désactivée individuellement via le 
 | `feature_chatQuote` | `boolean` | `true` | Citation rapide de réponses dans le chat (Quote-to-Prompt) |
 | `feature_transfer` | `boolean` | `true` | Copie de sources inter-carnets |
 | `feature_noteCopy` | `boolean` | `true` | Copie rapide de notes sans sources |
+| `feature_studioPdf` | `boolean` | `true` | Export PDF propre des Notes et Rapports (LaTeX préservé) |
 
 ## Couche de transport RPC
 
@@ -195,6 +199,20 @@ Pour garantir une expérience utilisateur fluide sur la SPA Gemini Notebook sans
     - *Citations (Blockquotes)* : Dessin d'une bordure verticale grise à gauche avec décalage et texte en italique.
     - *Tableaux* : Rendu tabulaire à l'aide d'un calcul de largeur de colonnes adaptatif.
   - **Pipeline d'Images Intégré** : Les images distantes (notamment hébergées sur les serveurs Google avec authentification requise comme `lh3.googleusercontent.com`) sont pré-chargées de façon asynchrone par lot. L'extension utilise un fetch avec credentials (`credentials: 'include'`) pour contourner les erreurs 403, dessine l'image sur un `OffscreenCanvas` temporaire en optimisant la mémoire (appel systématique à `imageBitmap.close()` et réduction des dimensions du canvas à zéro après usage), puis les injecte en base64 via `doc.addImage()`.
+
+## Pack d'Icônes Material Symbols Outlined & Export PDF Studio (LaTeX) (v1.29.0)
+
+### Registre centralisé d'icônes (`src/shared/icons.js`)
+- Les boutons d'action injectés dans les lecteurs de Notes et Rapports utilisent le registre centralisé `window.MM.icons` basé sur les tracés officiels **Material Symbols Outlined** (`viewBox="0 -960 960 960"`, gabarit `20×20px`, `createElementNS`, `fill="currentColor"`), garantissant une parité visuelle 1:1 avec les icônes Google natives.
+- `syncActionButtonMetrics(targetBtn, referenceBtn)` aligne dynamiquement la taille du bouton injecté sur le bouton natif adjacent (Desktop et Mobile).
+- La classe unifiée `.mm-viewer-action-btn` harmonise l'alignement et la colorimétrie caméléon Material 3 (`--mat-sys-on-surface-variant`, halo clair/sombre) entre « Copier sans sources » (`note-copy.js`) et « Exporter en PDF » (`studio-pdf.js`).
+
+### Export PDF propre des Notes & Rapports (`studio-pdf.js`)
+Pour résoudre à la fois les limitations de Google Docs (absence de support LaTeX) et la troncature à 1 page du shell SPA Angular lors d'une impression directe (sur Desktop comme sur Firefox Android), `studio-pdf.js` s'appuie sur le moteur de rendu vectoriel natif Gecko :
+1. **Périmètre ciblé** : Détecte uniquement les **Notes** (éditables ou lecture seule) et les **Rapports** ouverts dans le Studio (`findExportableDocument()`), en excluant strictement les autres types d'artéfacts (audio, vidéo, quiz, flashcards, cartes mentales, diaporamas, infographies, tableaux de données).
+2. **Modale MD3 de choix des citations (`showStudioPdfDialog`)** : Propose de retirer (par défaut, mémorisé dans `mm_studioPdf_keepCitations`) ou de conserver les citations `[1]`, avec une micro-note annonçant clairement l'ouverture de l'aperçu multi-pages pour enregistrer en PDF ou imprimer. Dans `orchestrator.js`, `listenForPreferenceChanges()` filtre strictement sur `DEFAULT_PREFS` (`mm_feature_*`) afin qu'une sous-préférence auxiliaire ne réinitialise pas les modules pendant la préparation de l'aperçu.
+3. **Nettoyage LaTeX-safe** : Clone le DOM déjà rendu par NotebookLM (`contentEl.cloneNode(true)`, zéro `innerHTML`), supprime les éléments UI parasites (*Afficher X sources*, *Bon/Mauvais rapport*, barres d'outils, boutons *Copier* des blocs de code, overlays d'extensions tierces type LanguageTool/Grammarly), convertit les commandes LaTeX orphelines laissées en brut dans les notes éditables (`\rightarrow`, `\times`, etc. via `normalizeOrphanLatexCommands`) et retire les citations uniquement hors `.katex`, `.katex-html`, `.katex-mathml`, `math`, `pre`, `code` et exposants `sup` mathématiques/scientifiques (`m²`, `10³`).
+4. **Isolation `#mm-print-root` + `<style id="mm-print-style">` dynamique** : Monte le clone dans un conteneur éphémère `#mm-print-root` enfant direct de `<body>`, injecte `<style id="mm-print-style">` en fin de `<head>` (via `textContent`) pour dominer la cascade Angular Material, masque le shell SPA (`body.mm-print-active > :not(#mm-print-root)`), débloque le layout `flex`/`overflow: hidden` pour assurer la pagination A4 multi-pages intégrale sur fond papier blanc, applique les correctifs KaTeX Firefox (`.katex-mathml { display: none }`, traits de fraction `min-height: 1px`), pré-remplit le nom de fichier via `document.title`, puis nettoie au retour (`afterprint` avec tampon 150ms sur Desktop/Android + `visibilitychange` après passage réel en arrière-plan sur Firefox Android).
 
 ## Moteur de Coloration Syntaxique & Cycle de Streaming IA
 

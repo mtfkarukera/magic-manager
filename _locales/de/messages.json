@@ -572,5 +572,49 @@
   "settingsFeatureChatQuote": {
     "message": "💬 Schnelles Zitieren von Antworten im Chat",
     "description": "Toggle für schnelles Zitieren von Chat-Antworten in den Einstellungen"
+  },
+  "studioPdfButton": {
+    "message": "Drucken / Als PDF exportieren",
+    "description": "Barrierefreies Label für die Studio-PDF-Export-Schaltfläche"
+  },
+  "studioPdfTooltip": {
+    "message": "Saubere mehrseitige Vorschau öffnen (LaTeX erhalten) zum Drucken oder Speichern als PDF",
+    "description": "Tooltip der Studio-PDF-Export-Schaltfläche"
+  },
+  "studioPdfDialogTitle": {
+    "message": "Drucken oder als PDF exportieren (LaTeX)",
+    "description": "Titel des Studio-PDF-Exportdialogs"
+  },
+  "studioPdfWithoutCitations": {
+    "message": "Ohne Quellenverweise (empfohlen)",
+    "description": "Option zum Entfernen der Quellenverweise [1] im PDF"
+  },
+  "studioPdfWithoutCitationsDesc": {
+    "message": "Entfernt Quellenverweise [1] und UI-Elemente für saubere Arbeitsblätter.",
+    "description": "Beschreibung der Option ohne Quellenverweise"
+  },
+  "studioPdfWithCitations": {
+    "message": "Mit Quellenverweisen [1]",
+    "description": "Option zum Beibehalten der nummerierten Quellenverweise im PDF"
+  },
+  "studioPdfWithCitationsDesc": {
+    "message": "Behält nummerierte Quellenverweise im Text bei.",
+    "description": "Beschreibung der Option mit Quellenverweisen"
+  },
+  "studioPdfPrintHint": {
+    "message": "Die mehrseitige Vorschau wird geöffnet: Prüfen Sie das Layout und wählen Sie „Als PDF speichern“ oder Ihren Drucker.",
+    "description": "Hinweis zum Speichern als PDF in der Druckvorschau"
+  },
+  "studioPdfConfirmButton": {
+    "message": "Vorschau öffnen",
+    "description": "Bestätigungsschaltfläche im Studio-PDF-Dialog"
+  },
+  "studioPdfEmptyError": {
+    "message": "In dieser Notiz oder diesem Bericht wurde kein druckbarer Inhalt gefunden.",
+    "description": "Fehlermeldung bei leerer Notiz oder leerem Bericht"
+  },
+  "settingsFeatureStudioPdf": {
+    "message": "🖨️ PDF-Vorschau / Druck (Notizen & Berichte LaTeX)",
+    "description": "Toggle für den sauberen PDF-Export von Notizen und Berichten"
   }
 }

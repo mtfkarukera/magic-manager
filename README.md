@@ -1,6 +1,6 @@
 # 🧩 Magic Manager for Gemini Notebook
 
-![GitHub release](https://img.shields.io/badge/release-v1.28.10-green)
+![GitHub release](https://img.shields.io/badge/release-v1.29.0-green)
 ![GitHub license](https://img.shields.io/github/license/mtfkarukera/magic-manager?color=blue)
 
 **Magic Manager** est une extension Firefox qui enrichit l'interface de **Google Gemini Notebook** (anciennement NotebookLM) sur [notebook.google.com](https://notebook.google.com/) avec des fonctionnalités avancées de productivité.
@@ -12,6 +12,7 @@
 - 🏷️ **Badges visuels de sources** — Identifiez instantanément la nature de vos sources (🔄 Google Drive, 🌐 Lien Web/YouTube, ▢ Upload Local) directement dans la liste des sources.
 - 🔗 **Fusion intelligente** — Fusionnez plusieurs sources en un seul document.
 - 📤 **Exports & Fusions Riche vs Simple** — Choisissez entre les modes "Riche" (mise en forme structurée complète, tableaux et images incluses) ou "Simple" (texte brut 100% garanti non-tronqué par les limites réseau de Google pour les documents très lourds). Disponible en Markdown et PDF pour les exports individuels, par lot et les fusions.
+- 🖨️ **Aperçu PDF / Impression propre des Notes & Rapports (LaTeX)** — Ouvrez un aperçu A4 multi-pages propre (Desktop et Firefox Android) de vos Notes et Rapports sans troncature ni éléments d'interface parasites, avec équations LaTeX, tableaux et blocs de code préservés, choix d'inclure ou non les citations `[1]` et enregistrement direct au format PDF ou impression papier.
 - 🗑️ **Suppression en ligne & par lot** — Supprimez des sources individuellement ou par lot, ainsi que les notes et artéfacts du Studio, directement depuis l'interface. La sélection est sécurisée par une empreinte de liste : si la liste subit des modifications (renommage, ajout, suppression, réordonnancement), la sélection est automatiquement réinitialisée avec une alerte utilisateur pour éviter toute erreur.
 - 🔎 **Recherche & Filtres Studio** — Recherchez et filtrez les notes et artéfacts du Studio par texte et par type (résumés audio, quiz, cartes mentales, infographies, etc.) avec une pilule de recherche rétractable.
 - 🎨 **Coloration syntaxique** — Mise en valeur du code dans les réponses du chat avec coloration syntaxique.

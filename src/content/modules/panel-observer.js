@@ -453,6 +453,11 @@
         safeExecute('NoteCopy', window.MM.checkAndInjectNoteCopy);
       }
 
+      // 4.9 Export PDF propre des Notes et Rapports (LaTeX)
+      if (window.MM.isFeatureEnabled('studioPdf') && typeof window.MM.checkAndInjectStudioPdf === 'function') {
+        safeExecute('StudioPdf', window.MM.checkAndInjectStudioPdf);
+      }
+
       // 5. Injections individuelles (Poubelle, Export & Transfert) s'il y a un source-viewer actif
       const sourceViewer = document.querySelector('source-viewer');
       if (sourceViewer) {

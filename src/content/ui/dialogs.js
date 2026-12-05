@@ -536,12 +536,161 @@
     inputEl.focus();
   }
 
+  /**
+   * Affiche un dialogue MD3 pour préparer l'export PDF d'une note ou d'un rapport du Studio.
+   * Permet de choisir entre l'export sans citations ou avec citations numérotées [1].
+   *
+   * @param {boolean}  defaultKeepCitations - Préférence mémorisée (false par défaut).
+   * @param {Function} onConfirm            - Callback appelé avec { keepCitations: boolean }.
+   */
+  function showStudioPdfDialog(defaultKeepCitations, onConfirm) {
+    lastFocusedElement = document.activeElement;
+    closeDialog();
+
+    let selectedMode = defaultKeepCitations ? 'with' : 'without';
+
+    const modes = [
+      {
+        id: 'without',
+        title: 'studioPdfWithoutCitations',
+        desc: 'studioPdfWithoutCitationsDesc',
+        fallbackTitle: 'Sans les citations (recommandé)',
+        fallbackDesc: 'Retire les renvois aux sources [1] pour obtenir une fiche propre.'
+      },
+      {
+        id: 'with',
+        title: 'studioPdfWithCitations',
+        desc: 'studioPdfWithCitationsDesc',
+        fallbackTitle: 'Avec les citations [1]',
+        fallbackDesc: 'Conserve les renvois numérotés vers les sources dans le texte.'
+      }
+    ];
+
+    const optionContainer = createElement('div', {
+      className: 'mm-export-options-list',
+      role: 'radiogroup',
+      'aria-label': t('studioPdfDialogTitle') || 'Exporter en PDF'
+    });
+
+    const optionEls = modes.map((mode) => {
+      const radio = createElement('input', {
+        type: 'radio',
+        name: 'mm-studio-pdf-citations',
+        id: `mm-studio-pdf-${mode.id}`,
+        value: mode.id,
+        checked: mode.id === selectedMode,
+        onChange: () => {
+          selectedMode = mode.id;
+          updateSelectionStyles();
+        }
+      });
+
+      const titleText = t(mode.title);
+      const descText = t(mode.desc);
+
+      const label = createElement('label', {
+        htmlFor: `mm-studio-pdf-${mode.id}`,
+        className: 'mm-export-format-label'
+      }, [
+        createElement('span', {
+          className: 'mm-export-format-title',
+          textContent: titleText !== mode.title ? titleText : mode.fallbackTitle
+        }),
+        createElement('span', {
+          className: 'mm-export-format-desc',
+          textContent: descText !== mode.desc ? descText : mode.fallbackDesc
+        })
+      ]);
+
+      const optionWrapper = createElement('div', {
+        className: `mm-export-format-option${mode.id === selectedMode ? ' selected' : ''}`,
+        onClick: () => {
+          selectedMode = mode.id;
+          updateSelectionStyles();
+        }
+      }, [radio, label]);
+
+      return { id: mode.id, el: optionWrapper, radio: radio };
+    });
+
+    optionEls.forEach((opt) => optionContainer.appendChild(opt.el));
+
+    function updateSelectionStyles() {
+      optionEls.forEach((opt) => {
+        if (opt.id === selectedMode) {
+          opt.el.classList.add('selected');
+          opt.radio.checked = true;
+        } else {
+          opt.el.classList.remove('selected');
+        }
+      });
+    }
+
+    const hintKey = t('studioPdfPrintHint');
+    const hintText = hintKey !== 'studioPdfPrintHint'
+      ? hintKey
+      : 'L\'aperçu multi-pages va s\'ouvrir : vérifiez la mise en page, puis choisissez « Enregistrer au format PDF » ou votre imprimante.';
+
+    const cancelBtn = createElement('button', {
+      className: 'mm-btn mm-btn-secondary',
+      textContent: t('dialogCancelButton') || 'Annuler',
+      onClick: () => closeDialog()
+    });
+
+    const confirmKey = t('studioPdfConfirmButton');
+    const confirmBtn = createElement('button', {
+      className: 'mm-btn mm-btn-primary',
+      textContent: confirmKey !== 'studioPdfConfirmButton' ? confirmKey : 'Ouvrir l\'aperçu',
+      onClick: () => {
+        closeDialog();
+        if (typeof onConfirm === 'function') {
+          onConfirm({ keepCitations: selectedMode === 'with' });
+        }
+      }
+    });
+
+    const dialogTitleId = 'mm-dialog-title-' + Date.now();
+    const titleKey = t('studioPdfDialogTitle');
+    const dialog = createElement('dialog', {
+      className: 'mm-dialog mm-export-dialog mm-studio-pdf-dialog',
+      role: 'dialog',
+      'aria-modal': 'true',
+      'aria-labelledby': dialogTitleId
+    }, [
+      createElement('h2', {
+        id: dialogTitleId,
+        className: 'mm-dialog-title',
+        textContent: titleKey !== 'studioPdfDialogTitle' ? titleKey : 'Imprimer ou exporter en PDF (LaTeX)'
+      }),
+      optionContainer,
+      createElement('p', { className: 'mm-dialog-hint', textContent: hintText }),
+      createElement('div', { className: 'mm-dialog-actions' }, [cancelBtn, confirmBtn])
+    ]);
+
+    activeDialog = dialog;
+
+    dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeDialog();
+    });
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) closeDialog();
+    });
+
+    document.body.appendChild(dialog);
+    dialog.showModal();
+
+    confirmBtn.focus();
+  }
+
   // Exposition dans le namespace global MM
   window.MM.showConfirmDialog = showConfirmDialog;
   window.MM.showProgressDialog = showProgressDialog;
   window.MM.showChatExportFallbackDialog = showChatExportFallbackDialog;
   window.MM.showFormatChoiceDialog = showFormatChoiceDialog;
   window.MM.showExportFormatDialog = showExportFormatDialog;
+  window.MM.showStudioPdfDialog = showStudioPdfDialog;
   window.MM.showAlertDialog = showAlertDialog;
   window.MM.showPromptDialog = showPromptDialog;
   window.MM.closeDialog = closeDialog;

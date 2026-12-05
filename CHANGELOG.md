@@ -4,6 +4,18 @@ Toutes les modifications notables de ce projet sont documentées dans ce fichier
 
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/) et ce projet respecte une numérotation sémantique `X.Y.Z` (où `X` consacre la maturité stable de production, `Y` la branche d'innovation des 28 sprints majeurs, et `Z` les consolidations et audits qualité).
 
+## [1.29.0] — 2026-12-05
+
+### 🖨️ Aperçu PDF / Impression Propre des Notes & Rapports (Support LaTeX Intégral)
+- **Nouveau module `studio-pdf.js`** : Ajoute un bouton d'aperçu PDF / impression dans la barre d'actions des **Notes** (éditables et lecture seule) et des **Rapports** du Studio, résolvant à la fois les limitations de Google Docs face au LaTeX et la troncature à 1 page du shell Angular sur Firefox Desktop et Firefox Android.
+- **Isolation DOM & Feuille `<style id="mm-print-style">` dynamique (`#mm-print-root` + `@media print`)** : Injecte dynamiquement les règles d'impression en fin de `<head>` pour dominer la cascade Angular Material, déverrouille les conteneurs `flex` et `overflow: hidden`, force un thème papier blanc lisible (même depuis le mode sombre), pagine proprement les tableaux et blocs de code, applique les correctifs KaTeX Firefox (`.katex-mathml` masqué, traits de fraction préservés) et pré-remplit le nom du fichier PDF via `document.title`.
+- **Nettoyage LaTeX-Safe & Modale MD3 (`showStudioPdfDialog`)** : Supprime les bandeaux UI parasites (*Afficher X sources*, *Bon/Mauvais rapport*, barres d'outils, overlays d'extensions tierces), convertit en Unicode les commandes LaTeX orphelines laissées en brut dans les notes éditables (`\rightarrow`, `\times`, etc.) et permet de choisir entre **Sans les citations** (par défaut, mémorisé dans `mm_studioPdf_keepCitations`) ou **Avec les citations `[1]`**, tout en protégeant strictement les formules `.katex`/`math`, les blocs de code et les exposants scientifiques (`m²`, `10³`).
+- **Stabilité `orchestrator.js` & Intégration complète** : Filtre strict de `listenForPreferenceChanges()` sur `DEFAULT_PREFS` (`mm_feature_*`) pour éviter tout démontage d'UI sur changement de préférence interne, toggle dédié `feature_studioPdf` dans la Popup officielle et les réglages, avec traductions complètes dans les 7 langues (`en`, `fr`, `de`, `es`, `pt`, `ja`, `vi`).
+
+### 🎨 Pack Icônes Material Symbols Outlined & Réalignement « Copier sans sources »
+- **Registre centralisé `src/shared/icons.js`** : Introduit les tracés SVG officiels Material Symbols Outlined (`picture_as_pdf`, `content_paste` en `20×20px` sur `viewBox="0 -960 960 960"`) avec synchronisation géométrique sur les boutons natifs adjacents (`syncActionButtonMetrics`).
+- **Harmonisation `note-copy.js` & `magic-manager.css`** : Unifie `.mm-viewer-action-btn` pour aligner pixel-perfect `[ PDF ] [ Copier sans sources ] [ Corbeille ]` et corrige le contraste et le halo de survol du bouton Copier en mode clair comme en mode sombre.
+
 ## [1.28.10] — 2026-10-28
 
 ### 📱 Fiabilisation du Streaming des Boîtes de Code sur Mobile

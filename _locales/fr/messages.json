@@ -572,5 +572,49 @@
   "settingsFeatureChatQuote": {
     "message": "💬 Citation rapide de réponses dans le chat",
     "description": "Toggle de la feature citation rapide de chat dans les paramètres"
+  },
+  "studioPdfButton": {
+    "message": "Imprimer / Exporter en PDF",
+    "description": "Libellé accessible du bouton d'export PDF pour une note ou un rapport du Studio"
+  },
+  "studioPdfTooltip": {
+    "message": "Ouvrir un aperçu propre (LaTeX préservé) pour enregistrer en PDF ou imprimer",
+    "description": "Info-bulle du bouton d'export PDF Studio"
+  },
+  "studioPdfDialogTitle": {
+    "message": "Imprimer ou exporter en PDF (LaTeX)",
+    "description": "Titre du dialogue d'options d'export PDF du Studio"
+  },
+  "studioPdfWithoutCitations": {
+    "message": "Sans les citations (recommandé)",
+    "description": "Option radio pour masquer les renvois aux sources [1] dans le PDF"
+  },
+  "studioPdfWithoutCitationsDesc": {
+    "message": "Retire les renvois aux sources [1] et les bandeaux d'interface pour une fiche propre.",
+    "description": "Description de l'option sans citations pour l'export PDF"
+  },
+  "studioPdfWithCitations": {
+    "message": "Avec les citations [1]",
+    "description": "Option radio pour conserver les renvois numérotés aux sources dans le PDF"
+  },
+  "studioPdfWithCitationsDesc": {
+    "message": "Conserve les renvois numérotés vers les sources dans le texte.",
+    "description": "Description de l'option avec citations pour l'export PDF"
+  },
+  "studioPdfPrintHint": {
+    "message": "L'aperçu multi-pages va s'ouvrir : vérifiez la mise en page, puis choisissez « Enregistrer au format PDF » ou votre imprimante.",
+    "description": "Indication discrète pour enregistrer le PDF depuis l'aperçu du navigateur"
+  },
+  "studioPdfConfirmButton": {
+    "message": "Ouvrir l'aperçu",
+    "description": "Bouton de confirmation de la modale d'export PDF Studio"
+  },
+  "studioPdfEmptyError": {
+    "message": "Aucun contenu exportable n'a été détecté dans cette note ou ce rapport.",
+    "description": "Message d'alerte si le corps de la note ou du rapport est vide"
+  },
+  "settingsFeatureStudioPdf": {
+    "message": "🖨️ Aperçu PDF / Impression (Notes & Rapports LaTeX)",
+    "description": "Toggle de la feature export PDF propre des notes et rapports dans les paramètres"
   }
 }

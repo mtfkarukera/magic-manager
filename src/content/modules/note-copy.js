@@ -353,21 +353,29 @@
   }
 
   // ═══════════════════════════════════════════════════════════════════════
-  // Crée l'icône SVG du bouton Copier sans sources (content_paste Material)
+  // Crée l'icône SVG du bouton Copier sans sources (Material Symbols Outlined)
   // ═══════════════════════════════════════════════════════════════════════
   function createNoteCopyIcon() {
+    if (window.MM.icons && typeof window.MM.icons.createIcon === 'function') {
+      return window.MM.icons.createIcon('content_paste', { size: 20 });
+    }
+
+    // Fallback local si le registre d'icônes n'est pas disponible
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('width', '24');
-    svg.setAttribute('height', '24');
+    svg.setAttribute('viewBox', '0 -960 960 960');
+    svg.setAttribute('width', '20');
+    svg.setAttribute('height', '20');
     svg.setAttribute('fill', 'currentColor');
     svg.setAttribute('aria-hidden', 'true');
+    svg.style.display = 'block';
+    svg.style.pointerEvents = 'none';
+    svg.style.flexShrink = '0';
 
     const path = document.createElementNS(NS, 'path');
-    path.setAttribute('d',
-      'M19 2h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14' +
-      'c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm7 16H5V5h2v2h10V5h2v13z'
+    path.setAttribute(
+      'd',
+      'M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h167q11-35 43-57.5t70-22.5q40 0 71.5 22.5T594-840h166q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560h-80v120H280v-120h-80v560Zm308.5-571.5Q520-783 520-800t-11.5-28.5Q497-840 480-840t-28.5 11.5Q440-817 440-800t11.5 28.5Q463-760 480-760t28.5-11.5Z'
     );
     svg.appendChild(path);
     return svg;
@@ -397,7 +405,7 @@
     if (container.querySelector('.mm-note-copy-btn')) return;
 
     const copyBtn = createElement('button', {
-      className: 'mm-note-copy-btn',
+      className: 'mm-note-copy-btn mm-viewer-action-btn',
       type: 'button',
       'aria-label': t('noteCopyButton') || 'Copier sans sources',
       title: t('noteCopyTooltip') || 'Copier avec sa mise en page, sans les références aux sources',
@@ -414,6 +422,9 @@
       const deleteBtn = findDeleteButton(container);
       if (deleteBtn && deleteBtn.parentNode) {
         deleteBtn.parentNode.insertBefore(copyBtn, deleteBtn);
+        if (window.MM.icons && typeof window.MM.icons.syncActionButtonMetrics === 'function') {
+          window.MM.icons.syncActionButtonMetrics(copyBtn, deleteBtn);
+        }
         console.log('[MM] NoteCopy : Bouton "Copier sans sources" injecté à gauche de la corbeille (Note classique)');
       } else {
         const titleHeader = container.querySelector('.note-title-container');
@@ -436,6 +447,9 @@
 
       if (expandBtn && expandBtn.parentNode) {
         expandBtn.parentNode.insertBefore(copyBtn, expandBtn);
+        if (window.MM.icons && typeof window.MM.icons.syncActionButtonMetrics === 'function') {
+          window.MM.icons.syncActionButtonMetrics(copyBtn, expandBtn);
+        }
         console.log('[MM] NoteCopy : Bouton "Copier sans sources" injecté à gauche de expand_content (Desktop Studio .md)');
       } else {
         // 2. Mode Mobile ou Fallback : injection dans l'en-tête de l'artéfact

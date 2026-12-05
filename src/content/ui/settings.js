@@ -33,7 +33,8 @@
     { key: 'feature_chatQuote',  i18nKey: 'settingsFeatureChatQuote' },
     { key: 'feature_studioSearch', i18nKey: 'settingsFeatureStudioSearch' },
     { key: 'feature_transfer',  i18nKey: 'settingsFeatureTransfer' },
-    { key: 'feature_noteCopy',  i18nKey: 'settingsFeatureNoteCopy' }
+    { key: 'feature_noteCopy',  i18nKey: 'settingsFeatureNoteCopy' },
+    { key: 'feature_studioPdf', i18nKey: 'settingsFeatureStudioPdf' }
   ];
 
   // ═══════════════════════════════════════════════════════════════════════
