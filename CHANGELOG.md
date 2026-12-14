@@ -4,6 +4,14 @@ Toutes les modifications notables de ce projet sont documentées dans ce fichier
 
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/) et ce projet respecte une numérotation sémantique `X.Y.Z` (où `X` consacre la maturité stable de production, `Y` la branche d'innovation des 28 sprints majeurs, et `Z` les consolidations et audits qualité).
 
+## [1.29.1] — 2026-12-14
+
+### 📱 Citation Rapide Mobile (`chat-quote.js`) & Cohabitation Overlays
+- **Positionnement tactile en bas à droite (`chat-quote.js`, `magic-manager.css`)** : Sur environnement tactile (`pointer: coarse` / `pointerType === 'touch'`), la pilule « Citer » se place désormais en bas à droite sous les poignées de sélection (`+36px`), évitant le masquage par la barre contextuelle native d'Android tout en restant plafonnée au-dessus du champ de saisie. Le comportement Desktop centré au-dessus de la sélection est intégralement préservé.
+- **Coordinateur `position: fixed` & `visualViewport`** : Remplacement de `position: absolute` + `window.scrollY` par des coordonnées viewport fixes avec suivi passif du défilement (`scroll`) et zone tactile élargie (`36px`).
+- **Résilience tactile (`selectionchange` + snapshot mémoire)** : Ajout de `selectionchange` debouncé (`160ms` tactile / `60ms` Desktop) et d'une copie mémoire `cachedSelectedText` protégée sur `pointerdown` afin d'éviter la perte de sélection avant `click`.
+- **Correction de chevauchement sur les menus (`z-index: 950` + garde overlays)** : Abaissement du `z-index` sous `.cdk-overlay-container` (`1000`), masquage actif lorsqu'un menu ou dialogue (`hasOpenOverlay()`) est ouvert, et filtrage des relâchements sur l'UI hors-chat (`⚙️`, onglets, en-tête).
+
 ## [1.29.0] — 2026-12-05
 
 ### 🖨️ Aperçu PDF / Impression Propre des Notes & Rapports (Support LaTeX Intégral)

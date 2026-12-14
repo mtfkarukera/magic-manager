@@ -231,6 +231,15 @@ Le module `syntax.js` applique la coloration syntaxique et l'enveloppement visue
   3. `pre.closest('.mm-code-block')` : Évite l'enveloppement en cascade de blocs déjà stylés.
 - **Lisibilité et Retour à la ligne (`white-space: pre-wrap`)** : Pour éliminer les ascenseurs horizontaux (`scrollbars`) agaçants au pied des boîtes de code dans l'interface du chat, les blocs `.mm-code-block pre` exploitent `white-space: pre-wrap` et `word-break: break-word`, garantissant que les lignes de code longues s'adaptent naturellement à la largeur du conteneur sans déborder.
 
+## Citation Synthétique dans le Chat (`chat-quote.js`)
+
+Le module `chat-quote.js` injecte la pilule flottante `.mm-floating-quote-pill` (« Citer ») lors d'une sélection de texte dans une réponse IA du Chat (hors tours utilisateur, formulaires et panneaux latéraux) :
+- **Positionnement adaptatif (`position: fixed` + `visualViewport`)** :
+  - *Desktop (`!isTouchEnvironment()`)* : centré au-dessus de la sélection (`DESKTOP_VERTICAL_OFFSET = 8px`), avec bascule en dessous uniquement si la sélection approche du bord supérieur visible.
+  - *Mobile tactile (`pointer: coarse` ou `pointerType === 'touch'`)* : placement prévisible en bas à droite sous les poignées de sélection (`TOUCH_HANDLE_OFFSET = 36px`), évitant le recouvrement par le menu contextuel système Android au-dessus de la sélection, avec clamping vertical au-dessus de la zone de saisie du prompt (`getChatPromptTop()`).
+- **Cohabitation avec les overlays Angular (`z-index: 950`)** : La pilule se situe strictement sous `.cdk-overlay-container` (`1000`). `hasOpenOverlay()` masque la pilule dès qu'un menu ou dialogue (`OPEN_OVERLAY_SELECTOR`) est ouvert, et `handleDocumentMouseUp()` ignore les relâchements sur les contrôles d'UI hors-chat (onglets, en-tête, bouton `⚙️`).
+- **Résilience tactile** : Écoute `selectionchange` debouncé (`160ms` tactile / `60ms` Desktop), maintient un snapshot mémoire (`cachedSelectedText`) sécurisé par `isInteractingWithPill` sur `pointerdown`/`mousedown` pour éviter la perte de sélection au tap, et suit le défilement via un écouteur `scroll` passif en capture.
+
 ## Conventions
 
 - **Préfixe de log** : `[MM]` pour tous les messages console
